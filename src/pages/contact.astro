@@ -1,0 +1,196 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { PROFILE, UI_COPY } from "../data/portfolio";
+---
+
+<BaseLayout
+  title={`Contact · ${PROFILE.name} (${PROFILE.brand})`}
+  description="Contact Ismail Hossain (iPlus) via Email, Facebook, or GitHub for Android apps, websites, and AI product collaborations."
+>
+  <div class="relative z-10 min-h-dvh">
+    <Navbar activePath="/contact" />
+
+    <main id="main-content" class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-24">
+      <div class="glass-surface rounded-3xl border border-[var(--line)] p-6 sm:p-12" data-reveal>
+        <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+          <div class="md:col-span-8">
+            <p class="font-mono-label inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span data-en={UI_COPY.contactKicker.en} data-bn={UI_COPY.contactKicker.bn}>{UI_COPY.contactKicker.en}</span>
+            </p>
+
+            <h1
+              data-en={UI_COPY.contactHeading.en}
+              data-bn={UI_COPY.contactHeading.bn}
+              class="font-editorial mt-3 text-4xl font-normal tracking-tight text-[var(--text)] sm:text-5xl"
+            >
+              {UI_COPY.contactHeading.en}
+            </h1>
+
+            <p
+              data-en={UI_COPY.contactSub.en}
+              data-bn={UI_COPY.contactSub.bn}
+              class="mt-4 text-base leading-relaxed text-[var(--text-2)] sm:text-lg"
+            >
+              {UI_COPY.contactSub.en}
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <button
+                type="button"
+                data-magnetic
+                data-copy-email={PROFILE.email}
+                class="btn-tactile btn-primary inline-flex min-h-[48px] max-w-full min-w-0 items-center gap-2 rounded-full px-4 text-sm font-medium sm:gap-2.5 sm:px-6 sm:text-base"
+              >
+                <span data-copy-icon class="shrink-0" aria-hidden="true">⧉</span>
+                <span data-copy-label class="truncate">{PROFILE.email}</span>
+              </button>
+
+              <a
+                href={`mailto:${PROFILE.email}`}
+                data-magnetic
+                class="btn-tactile btn-secondary inline-flex min-h-[48px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-medium sm:text-base"
+              >
+                <span data-en={UI_COPY.sendEmailLabel.en} data-bn={UI_COPY.sendEmailLabel.bn}>
+                  {UI_COPY.sendEmailLabel.en}
+                </span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 md:col-span-4 md:flex-col md:items-end md:text-right">
+            <img
+              src={PROFILE.photos.direct}
+              alt={PROFILE.name}
+              width="120"
+              height="120"
+              class="h-24 w-24 rounded-3xl border-2 border-[var(--line-strong)] bg-[#f2eee6] p-1 object-cover object-top shadow-lg sm:h-28 sm:w-28"
+            />
+            <div>
+              <p data-en={PROFILE.name} data-bn={PROFILE.banglaFullName} class="text-lg font-medium text-[var(--text)]">
+                {PROFILE.name}
+              </p>
+              <p
+                data-en={`${PROFILE.education.degree.en} (${PROFILE.education.semester.en})`}
+                data-bn={`${PROFILE.education.degree.bn} (${PROFILE.education.semester.bn})`}
+                class="mt-1 text-xs text-[var(--text-2)]"
+              >
+                {PROFILE.education.degree.en} ({PROFILE.education.semester.en})
+              </p>
+              <p data-bd-clock class="font-mono-label mt-2 text-xs text-[var(--accent)]">Bangladesh · --:--</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Social Cards -->
+        <div class="mt-10 grid grid-cols-1 gap-4 border-t border-[var(--line)] pt-8 sm:grid-cols-2">
+          <a
+            href={PROFILE.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-tilt
+            class="card-tactile flex items-center justify-between rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)] p-5 hover:border-[var(--accent)]"
+          >
+            <div>
+              <p data-en={UI_COPY.facebookLabel.en} data-bn={UI_COPY.facebookLabel.bn} class="text-base font-medium text-[var(--text)]">
+                {UI_COPY.facebookLabel.en}
+              </p>
+              <p class="font-mono-label mt-1 text-xs text-[var(--text-2)]">facebook.com/ismail2250</p>
+            </div>
+            <span class="btn-arrow text-lg text-[var(--accent)]" aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-tilt
+            class="card-tactile flex items-center justify-between rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)] p-5 hover:border-[var(--accent)]"
+          >
+            <div>
+              <p data-en={UI_COPY.githubLabel.en} data-bn={UI_COPY.githubLabel.bn} class="text-base font-medium text-[var(--text)]">
+                {UI_COPY.githubLabel.en}
+              </p>
+              <p class="font-mono-label mt-1 text-xs text-[var(--text-2)]">github.com/iplus009</p>
+            </div>
+            <span class="btn-arrow text-lg text-[var(--accent)]" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Quick Message Form -->
+        <form id="quick-msg-form" class="mt-10 border-t border-[var(--line)] pt-8">
+          <h2 data-en={UI_COPY.msgTitle.en} data-bn={UI_COPY.msgTitle.bn} class="font-editorial text-2xl font-normal text-[var(--text)]">
+            {UI_COPY.msgTitle.en}
+          </h2>
+          <p data-en={UI_COPY.msgSub.en} data-bn={UI_COPY.msgSub.bn} class="mt-1.5 text-sm text-[var(--text-2)]">
+            {UI_COPY.msgSub.en}
+          </p>
+
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span data-en={UI_COPY.msgNameLabel.en} data-bn={UI_COPY.msgNameLabel.bn} class="font-mono-label text-xs text-[var(--text-2)]">
+                {UI_COPY.msgNameLabel.en}
+              </span>
+              <input
+                id="msg-name"
+                type="text"
+                required
+                placeholder={UI_COPY.msgNamePlaceholder.en}
+                data-placeholder-en={UI_COPY.msgNamePlaceholder.en}
+                data-placeholder-bn={UI_COPY.msgNamePlaceholder.bn}
+                class="mt-1.5 w-full rounded-xl border border-[var(--line)] bg-[var(--bg-soft)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
+              />
+            </label>
+
+            <label class="block">
+              <span data-en={UI_COPY.msgTopicLabel.en} data-bn={UI_COPY.msgTopicLabel.bn} class="font-mono-label text-xs text-[var(--text-2)]">
+                {UI_COPY.msgTopicLabel.en}
+              </span>
+              <input
+                id="msg-topic"
+                type="text"
+                required
+                placeholder={UI_COPY.msgTopicPlaceholder.en}
+                data-placeholder-en={UI_COPY.msgTopicPlaceholder.en}
+                data-placeholder-bn={UI_COPY.msgTopicPlaceholder.bn}
+                class="mt-1.5 w-full rounded-xl border border-[var(--line)] bg-[var(--bg-soft)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
+              />
+            </label>
+          </div>
+
+          <label class="mt-4 block">
+            <span data-en={UI_COPY.msgBodyLabel.en} data-bn={UI_COPY.msgBodyLabel.bn} class="font-mono-label text-xs text-[var(--text-2)]">
+              {UI_COPY.msgBodyLabel.en}
+            </span>
+            <textarea
+              id="msg-body"
+              rows="4"
+              required
+              placeholder={UI_COPY.msgBodyPlaceholder.en}
+              data-placeholder-en={UI_COPY.msgBodyPlaceholder.en}
+              data-placeholder-bn={UI_COPY.msgBodyPlaceholder.bn}
+              class="mt-1.5 w-full rounded-xl border border-[var(--line)] bg-[var(--bg-soft)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
+            ></textarea>
+          </label>
+
+          <div class="mt-5 flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              data-magnetic
+              class="btn-tactile btn-primary inline-flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium"
+            >
+              <span data-en={UI_COPY.msgSendBtn.en} data-bn={UI_COPY.msgSendBtn.bn}>{UI_COPY.msgSendBtn.en}</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <p id="msg-status" class="hidden font-mono-label text-xs text-[var(--accent)]"></p>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>

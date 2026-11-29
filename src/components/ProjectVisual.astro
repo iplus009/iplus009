@@ -1,0 +1,123 @@
+---
+import type { ProjectItem } from "../data/portfolio";
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+const secondShot = project.gallery.length > 1 ? project.gallery[1] : null;
+---
+
+<div class="relative flex h-[300px] w-full items-center justify-center overflow-hidden border-b border-[var(--line)] bg-gradient-to-b from-[#171513] via-[#100f0e] to-[#0a0909] p-5 sm:h-[330px]">
+  <!-- Subtle warm studio ambient glow behind product -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-60"
+    style="background: radial-gradient(circle at 50% 35%, rgba(224, 122, 79, 0.16), transparent 68%);"
+    aria-hidden="true"
+  ></div>
+
+  {project.previewType === "phone" && project.cover && (
+    <div class="relative flex h-full w-full items-center justify-center">
+      {secondShot && (
+        <div class="hidden h-[82%] translate-x-10 rotate-[7deg] overflow-hidden rounded-3xl border border-white/10 bg-[#0c0c0e] p-1 opacity-70 shadow-2xl transition-transform duration-500 ease-out group-hover:translate-x-14 group-hover:rotate-[10deg] sm:block">
+          <img
+            src={secondShot}
+            alt={`${project.title} secondary screen`}
+            loading="lazy"
+            class="h-full w-auto rounded-2xl object-contain"
+          />
+        </div>
+      )}
+      <div
+        class={`relative z-10 h-[94%] overflow-hidden rounded-3xl border border-white/20 bg-[#0b0b0d] p-1.5 shadow-[0_24px_50px_rgba(0,0,0,0.85)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.03] ${
+          secondShot ? "sm:-translate-x-8" : ""
+        }`}
+      >
+        <img
+          src={project.cover}
+          alt={`${project.title} full app interface`}
+          loading="lazy"
+          class="h-full w-auto rounded-2xl object-contain"
+        />
+      </div>
+    </div>
+  )}
+
+  {project.previewType === "browser" && project.cover && (
+    <div class="relative z-10 flex w-full max-w-[420px] flex-col overflow-hidden rounded-xl border border-white/15 bg-[#121110] shadow-[0_24px_50px_rgba(0,0,0,0.85)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.02]">
+      <div class="flex items-center gap-1.5 border-b border-white/10 bg-[#1a1816] px-3 py-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+        <span class="font-mono-label ml-2 truncate text-xs text-white/50">
+          {project.liveUrl ? project.liveUrl.replace("https://", "") : project.slug}
+        </span>
+      </div>
+      <div class="aspect-[16/10] w-full overflow-hidden bg-[#0e0d0c]">
+        <img
+          src={project.cover}
+          alt={`${project.title} website preview`}
+          loading="lazy"
+          class="h-full w-full object-cover object-center"
+        />
+      </div>
+    </div>
+  )}
+
+  {project.previewType === "pdf-ui" && (
+    <div class="relative z-10 w-full max-w-[320px] rounded-2xl border border-white/15 bg-[#161513]/95 p-5 shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <span class="font-mono-label text-xs text-[#e07a4f]">100% OFFLINE PDF</span>
+        <span class="font-mono-label rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs text-emerald-300">Read Only Safe</span>
+      </div>
+      <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+        <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+          <div class="text-lg text-[#e07a4f]">⊞</div>
+          <div class="mt-1 text-xs font-medium text-[#f2ede4]">Merge</div>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+          <div class="text-lg text-[#e07a4f]">✂</div>
+          <div class="mt-1 text-xs font-medium text-[#f2ede4]">Split</div>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+          <div class="text-lg text-[#e07a4f]">↻</div>
+          <div class="mt-1 text-xs font-medium text-[#f2ede4]">Rotate</div>
+        </div>
+      </div>
+      <div class="mt-4 space-y-2">
+        <div class="flex items-center justify-between rounded-lg bg-white/[0.03] px-3 py-2 text-xs text-white/70">
+          <span>assignment_8th_sem.pdf</span>
+          <span class="font-mono-label text-xs text-[#e07a4f]">14 pages</span>
+        </div>
+        <div class="flex items-center justify-between rounded-lg bg-white/[0.03] px-3 py-2 text-xs text-white/70">
+          <span>lab_circuit_report.pdf</span>
+          <span class="font-mono-label text-xs text-emerald-300">Ready</span>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {project.previewType === "agent-ui" && (
+    <div class="relative z-10 w-full max-w-[340px] rounded-2xl border border-white/15 bg-[#141312]/95 p-5 shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <span class="font-mono-label text-xs text-[#e07a4f]">AGENT LEDGER</span>
+        <span class="font-mono-label text-xs text-white/50">Local First</span>
+      </div>
+      <div class="mt-3.5 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2">
+          <span class="font-medium text-[#f2ede4]">Antigravity</span>
+          <span class="font-mono-label rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs text-emerald-300">Lead Agent</span>
+        </div>
+        <div class="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2">
+          <span class="font-medium text-[#f2ede4]">OpenCode · Zcode</span>
+          <span class="font-mono-label rounded-full bg-amber-500/15 px-2 py-0.5 text-xs text-amber-300">Synced</span>
+        </div>
+        <div class="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2">
+          <span class="font-medium text-[#f2ede4]">Hermes · Codex</span>
+          <span class="font-mono-label rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/70">Active Rules</span>
+        </div>
+      </div>
+    </div>
+  )}
+</div>

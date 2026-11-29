@@ -1,0 +1,186 @@
+---
+import { PROFILE, UI_COPY } from "../data/portfolio";
+
+interface Props {
+  activePath?: "/" | "/projects" | "/about" | "/contact" | "none";
+}
+
+const { activePath = "/" } = Astro.props;
+
+const navLinks = [
+  { href: "/", key: "navHome", label: UI_COPY.navHome },
+  { href: "/projects", key: "navProjects", label: UI_COPY.navProjects },
+  { href: "/about", key: "navAbout", label: UI_COPY.navAbout },
+  { href: "/contact", key: "navContact", label: UI_COPY.navContact }
+] as const;
+---
+
+<header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_84%,transparent)] backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+    <!-- Brand (Direct portrait avatar, 1-line safe down to 360px) -->
+    <a href="/" class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium tracking-tight text-[var(--text)] sm:gap-2.5">
+      <img
+        src={PROFILE.photos.direct}
+        alt={PROFILE.name}
+        width="32"
+        height="32"
+        class="h-8 w-8 shrink-0 rounded-full border border-[var(--line-strong)] bg-[#f2eee6] object-cover object-top"
+      />
+      <span>
+        {PROFILE.banglaName}<span class="hidden min-[390px]:inline"> <span class="text-[var(--text-3)]">·</span> {PROFILE.shortName}</span>
+      </span>
+    </a>
+
+    <!-- Desktop Multi-Page Navigation -->
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
+      {navLinks.map((link) => {
+        const isActive = activePath === link.href;
+        return (
+          <a
+            href={link.href}
+            aria-current={isActive ? "page" : undefined}
+            data-en={link.label.en}
+            data-bn={link.label.bn}
+            class={`btn-tactile whitespace-nowrap rounded-full py-2 text-sm font-medium transition-colors md:px-3 lg:px-4 ${
+              isActive
+                ? "border border-[var(--line)] bg-[var(--bg-soft)] text-[var(--accent)]"
+                : "text-[var(--text-2)] hover:text-[var(--text)]"
+            }`}
+          >
+            {link.label.en}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Controls: Cmd+K + EN/বাং + Intro + Theme + Mobile Menu -->
+    <div class="flex shrink-0 items-center gap-1.5">
+      <button
+        id="open-cmd-btn"
+        type="button"
+        class="btn-tactile btn-secondary hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium lg:inline-flex"
+        title="Command palette (Ctrl+K)"
+      >
+        <span class="font-mono-label text-[var(--accent)]">⌘K</span>
+      </button>
+
+      <div class="inline-flex shrink-0 rounded-full border border-[var(--line)] bg-[var(--bg-soft)] p-0.5 text-xs" role="group" aria-label="Language switcher">
+        <button
+          type="button"
+          data-lang-btn="en"
+          aria-pressed="true"
+          class="lang-btn btn-tactile whitespace-nowrap rounded-full bg-[var(--text)] px-2.5 py-1 font-medium text-[var(--bg)]"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          data-lang-btn="bn"
+          aria-pressed="false"
+          class="lang-btn btn-tactile whitespace-nowrap rounded-full px-2.5 py-1 font-medium text-[var(--text-2)]"
+        >
+          বাং
+        </button>
+      </div>
+
+      <button
+        id="replay-intro-btn"
+        type="button"
+        class="btn-tactile btn-secondary group inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium sm:px-3"
+        title="Replay jute rope intro"
+        aria-label="Replay jute rope intro"
+      >
+        <svg
+          class="icon-spin h-4 w-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span class="hidden sm:inline" data-en={UI_COPY.navIntro.en} data-bn={UI_COPY.navIntro.bn}>{UI_COPY.navIntro.en}</span>
+      </button>
+
+      <button
+        id="theme-toggle-btn"
+        type="button"
+        class="btn-tactile btn-secondary inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
+        aria-label="Toggle dark and light theme"
+        title="Toggle Dark / Light mode"
+      >
+        <svg
+          id="theme-toggle-icon"
+          class="icon-theme h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 4v16a8 8 0 0 0 0-16Z" fill="currentColor" stroke="none" />
+        </svg>
+      </button>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        class="btn-tactile btn-secondary inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full md:hidden"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav
+    id="mobile-nav-drawer"
+    hidden
+    aria-label="Mobile navigation"
+    class="border-t border-[var(--line)] bg-[var(--bg-elevated)] px-4 py-3 backdrop-blur-xl md:hidden"
+  >
+    <div class="grid grid-cols-2 gap-2">
+      {navLinks.map((link) => {
+        const isActive = activePath === link.href;
+        return (
+          <a
+            href={link.href}
+            aria-current={isActive ? "page" : undefined}
+            data-en={link.label.en}
+            data-bn={link.label.bn}
+            class={`btn-tactile flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl border px-3 text-sm font-medium ${
+              isActive
+                ? "border-[var(--accent)] bg-[var(--bg-soft)] text-[var(--accent)]"
+                : "border-[var(--line)] bg-[var(--bg-soft)] text-[var(--text)]"
+            }`}
+          >
+            {link.label.en}
+          </a>
+        );
+      })}
+    </div>
+  </nav>
+</header>

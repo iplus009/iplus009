@@ -1,0 +1,204 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import ProjectVisual from "../../components/ProjectVisual.astro";
+import { PROFILE, PROJECTS, UI_COPY } from "../../data/portfolio";
+
+export function getStaticPaths() {
+  return PROJECTS.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prevProject: PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length],
+      nextProject: PROJECTS[(index + 1) % PROJECTS.length]
+    }
+  }));
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} · ${PROFILE.name} (${PROFILE.brand})`}
+  description={project.tagline.en}
+>
+  <div class="relative z-10 min-h-dvh">
+    <Navbar activePath="/projects" />
+
+    <main id="main-content" class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <!-- Breadcrumb Back -->
+      <a
+        href="/projects"
+        class="btn-tactile btn-secondary inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium"
+      >
+        <span aria-hidden="true">←</span>
+        <span data-en={UI_COPY.ctaBackProjects.en} data-bn={UI_COPY.ctaBackProjects.bn}>
+          {UI_COPY.ctaBackProjects.en}
+        </span>
+      </a>
+
+      <!-- Case Study Header -->
+      <div class="mt-8" data-reveal>
+        <p
+          data-en={`${project.category.en} · ${project.year}`}
+          data-bn={`${project.category.bn} · ${project.year}`}
+          class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
+        >
+          {project.category.en} · {project.year}
+        </p>
+
+        <h1 class="font-editorial mt-2 text-4xl font-normal tracking-tight text-[var(--text)] sm:text-5xl md:text-6xl">
+          {project.title}
+        </h1>
+
+        <p
+          data-en={project.tagline.en}
+          data-bn={project.tagline.bn}
+          class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--text-2)] sm:text-xl"
+        >
+          {project.tagline.en}
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              class="btn-tactile btn-primary inline-flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-medium"
+            >
+              <span data-en={UI_COPY.caseLive.en} data-bn={UI_COPY.caseLive.bn}>{UI_COPY.caseLive.en}</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          )}
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              class="btn-tactile btn-secondary inline-flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-medium"
+            >
+              <span data-en={UI_COPY.caseRepo.en} data-bn={UI_COPY.caseRepo.bn}>{UI_COPY.caseRepo.en}</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <!-- Full Interactive Gallery OR Studio Visual -->
+      <div class="mt-10 overflow-hidden rounded-3xl border border-[var(--line)] bg-[#0f0e0d] shadow-[var(--shadow)]" data-reveal>
+        {project.gallery.length > 0 ? (
+          <div class="p-5 sm:p-8">
+            <div class="flex min-h-[340px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#09090a] p-4 sm:min-h-[460px]">
+              <img
+                id="case-main-img"
+                src={project.gallery[0]}
+                alt={`${project.title} screen 1`}
+                class="max-h-[480px] w-auto rounded-xl object-contain shadow-2xl transition-opacity duration-200"
+              />
+            </div>
+
+            {project.gallery.length > 1 && (
+              <div class="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                {project.gallery.map((src, i) => (
+                  <button
+                    type="button"
+                    data-case-thumb={src}
+                    aria-pressed={i === 0 ? "true" : "false"}
+                    class={`case-thumb btn-tactile h-14 w-14 overflow-hidden rounded-xl border-2 bg-black/40 p-1 sm:h-16 sm:w-20 ${
+                      i === 0 ? "border-[var(--accent)]" : "border-white/15 opacity-70 hover:opacity-100"
+                    }`}
+                  >
+                    <img src={src} alt={`${project.title} thumbnail ${i + 1}`} class="h-full w-full rounded-lg object-contain" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <ProjectVisual project={project} />
+        )}
+      </div>
+
+      <!-- Story, Challenge & AI Role -->
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <article data-reveal class="glass-surface rounded-3xl border border-[var(--line)] p-7 sm:p-8">
+          <p data-en={UI_COPY.caseIdea.en} data-bn={UI_COPY.caseIdea.bn} class="font-mono-label text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+            {UI_COPY.caseIdea.en}
+          </p>
+          <p data-en={project.story.en} data-bn={project.story.bn} class="mt-3 text-base leading-relaxed text-[var(--text-2)]">
+            {project.story.en}
+          </p>
+        </article>
+
+        <article data-reveal class="glass-surface rounded-3xl border border-[var(--line)] p-7 sm:p-8">
+          <p data-en={UI_COPY.caseChallenge.en} data-bn={UI_COPY.caseChallenge.bn} class="font-mono-label text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+            {UI_COPY.caseChallenge.en}
+          </p>
+          <p data-en={project.challenge.en} data-bn={project.challenge.bn} class="mt-3 text-base leading-relaxed text-[var(--text-2)]">
+            {project.challenge.en}
+          </p>
+        </article>
+      </div>
+
+      <article data-reveal class="glass-surface mt-6 rounded-3xl border border-[var(--line)] p-7 sm:p-8">
+        <p data-en={UI_COPY.caseAiRole.en} data-bn={UI_COPY.caseAiRole.bn} class="font-mono-label text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+          {UI_COPY.caseAiRole.en}
+        </p>
+        <p data-en={project.aiRole.en} data-bn={project.aiRole.bn} class="mt-3 text-base leading-relaxed text-[var(--text-2)]">
+          {project.aiRole.en}
+        </p>
+
+        <div class="mt-7 border-t border-[var(--line)] pt-6">
+          <p data-en={UI_COPY.caseHighlights.en} data-bn={UI_COPY.caseHighlights.bn} class="font-mono-label text-xs uppercase tracking-[0.16em] text-[var(--text-3)]">
+            {UI_COPY.caseHighlights.en}
+          </p>
+          <ul class="mt-4 space-y-3">
+            {project.highlights.map((item) => (
+              <li class="flex items-start gap-3 text-base text-[var(--text)]">
+                <span class="mt-1 text-[var(--accent)]" aria-hidden="true">✦</span>
+                <span data-en={item.en} data-bn={item.bn}>{item.en}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-7 flex flex-wrap gap-2 border-t border-[var(--line)] pt-6">
+          {project.stack.map((tag) => (
+            <span class="font-mono-label rounded-lg border border-[var(--line)] bg-[var(--bg-soft)] px-3 py-1.5 text-xs font-medium text-[var(--text)]">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </article>
+
+      <!-- Prev / Next Project Navigation -->
+      <nav aria-label="Project pagination" class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2" data-reveal>
+        <a
+          href={`/projects/${prevProject.slug}`}
+          class="card-tactile glass-surface rounded-2xl border border-[var(--line)] p-5 hover:border-[var(--line-strong)]"
+        >
+          <p data-en={UI_COPY.casePrev.en} data-bn={UI_COPY.casePrev.bn} class="font-mono-label text-xs text-[var(--text-3)]">
+            {UI_COPY.casePrev.en}
+          </p>
+          <p class="font-editorial mt-1 text-xl text-[var(--text)]">← {prevProject.title}</p>
+        </a>
+
+        <a
+          href={`/projects/${nextProject.slug}`}
+          class="card-tactile glass-surface rounded-2xl border border-[var(--line)] p-5 text-left hover:border-[var(--line-strong)] sm:text-right"
+        >
+          <p data-en={UI_COPY.caseNext.en} data-bn={UI_COPY.caseNext.bn} class="font-mono-label text-xs text-[var(--text-3)]">
+            {UI_COPY.caseNext.en}
+          </p>
+          <p class="font-editorial mt-1 text-xl text-[var(--text)]">{nextProject.title} →</p>
+        </a>
+      </nav>
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>

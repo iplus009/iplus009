@@ -1,0 +1,448 @@
+@import "tailwindcss";
+
+:root,
+[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #0d0d0e;
+  --bg-elevated: rgba(21, 20, 19, 0.72);
+  --bg-soft: rgba(239, 233, 222, 0.06);
+  --text: #f2ede4;
+  --text-2: #c9c1b6;
+  --text-3: #968e84;
+  --accent: #e07a4f;
+  --accent-ink: #141210;
+  --line: rgba(239, 233, 222, 0.12);
+  --line-strong: rgba(239, 233, 222, 0.24);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+  --ripple: rgba(224, 122, 79, 0.36);
+}
+
+[data-mode="light"] {
+  color-scheme: light;
+  --bg: #f6f3ec;
+  --bg-elevated: rgba(255, 255, 255, 0.74);
+  --bg-soft: rgba(24, 22, 19, 0.05);
+  --text: #191816;
+  --text-2: #4f4a43;
+  --text-3: #756e65;
+  --accent: #b84b22;
+  --accent-ink: #fdfbf7;
+  --line: rgba(25, 24, 22, 0.12);
+  --line-strong: rgba(25, 24, 22, 0.24);
+  --shadow: 0 18px 44px rgba(25, 24, 22, 0.09);
+  --ripple: rgba(184, 75, 34, 0.26);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--text);
+    overflow-x: clip;
+    min-height: 100dvh;
+    transition: color 280ms ease;
+  }
+
+  body.intro-locked {
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+html[lang="bn"] {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+}
+
+html[lang="bn"] .font-editorial {
+  font-family: "Noto Serif Bengali", "Hind Siliguri", Georgia, serif;
+  line-height: 1.34;
+  letter-spacing: 0 !important;
+}
+
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3,
+html[lang="bn"] .font-mono-label,
+html[lang="bn"] button,
+html[lang="bn"] a,
+html[lang="bn"] span,
+html[lang="bn"] p,
+html[lang="bn"] li {
+  letter-spacing: 0 !important;
+  font-style: normal;
+}
+
+html[lang="bn"] .uppercase {
+  text-transform: none;
+}
+
+html[lang="bn"] p,
+html[lang="bn"] li {
+  line-height: 1.78;
+}
+
+/* Full-viewport living WebGL2 world behind the entire site */
+#world-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* Frosted glass surface over living WebGL2 world */
+.glass-surface {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* 3D Perspective Tilt + Brighter Specular Cursor Sheen */
+[data-tilt] {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 260ms ease;
+  will-change: transform;
+}
+
+[data-tilt]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(224, 122, 79, 0.28), transparent 64%);
+  transition: opacity 240ms ease;
+  z-index: 2;
+}
+
+[data-tilt]:hover::before {
+  opacity: 1;
+}
+
+[data-tilt]:hover {
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), 0 0 28px rgba(224, 122, 79, 0.14);
+}
+
+/* Smooth infinite marquee strip */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Kinetic custom cursor (desktop pointer: fine only) */
+#kinetic-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+#kinetic-cursor.is-active {
+  opacity: 1;
+}
+
+#kinetic-cursor .cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 26%, transparent);
+  transition: width 220ms cubic-bezier(0.34, 1.56, 0.64, 1), height 220ms cubic-bezier(0.34, 1.56, 0.64, 1), margin 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  will-change: transform;
+}
+
+#kinetic-cursor .cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  will-change: transform;
+}
+
+#kinetic-cursor.is-hover .cursor-ring {
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  margin-top: -29px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+
+#kinetic-cursor.is-down .cursor-ring {
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  #kinetic-cursor { display: none !important; }
+}
+
+.font-editorial {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.font-mono-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Hind Siliguri", monospace;
+}
+
+/* Top reading progress hairline */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 70;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+body.is-entered #reading-progress {
+  opacity: 0.92;
+}
+
+/* Amped-up Tactile Button, Icon, Pill & Tap Animations */
+.btn-tactile,
+.card-tactile {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 260ms ease;
+}
+
+.btn-tactile:hover {
+  transform: translateY(-3px);
+}
+
+.btn-tactile:active {
+  transform: scale(0.92) !important;
+  transition-duration: 90ms;
+}
+
+.card-tactile:active {
+  transform: scale(0.975) !important;
+  transition-duration: 100ms;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 80%);
+  transform: translateX(-135%);
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(135%);
+}
+
+.btn-secondary {
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+  background: var(--bg-elevated);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Icon micro-animations */
+.btn-arrow {
+  display: inline-block;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-tactile:hover .btn-arrow,
+.card-tactile:hover .btn-arrow {
+  transform: translateX(6px);
+}
+
+.icon-spin {
+  transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.group:hover .icon-spin,
+.btn-tactile:hover .icon-spin {
+  transform: rotate(360deg);
+}
+
+.icon-theme {
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.icon-theme.is-flipped {
+  transform: rotate(180deg) scale(1.18);
+}
+
+.icon-pop {
+  animation: iconPop 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes iconPop {
+  0%   { transform: scale(0.6); }
+  60%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* Double-ring Tap Ripple + Micro Spark Particles */
+.tap-ripple {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--ripple) 0%, transparent 72%);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  animation: tapRippleExpand 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tapRippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.tap-spark {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  pointer-events: none;
+  z-index: 98;
+  animation: tapSparkFly 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tapSparkFly {
+  0% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate3d(var(--sx), var(--sy), 0) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Reveal utility (visible by default if JS/GSAP disabled; animated cleanly when ready) */
+[data-reveal] {
+  will-change: transform, opacity;
+}
+
+/* View Transitions radial theme wipe (scoped strictly to theme toggle, never page navigation) */
+html.is-theme-switching::view-transition-old(root),
+html.is-theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.is-theme-switching::view-transition-new(root) {
+  animation: themeRadialWipe 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes themeRadialWipe {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

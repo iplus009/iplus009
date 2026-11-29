@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#141312" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#d97548" stroke-opacity="0.45" stroke-width="2" />
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#efe9de" font-family="Georgia, serif" font-size="34" font-weight="500">ই</text>
+</svg>

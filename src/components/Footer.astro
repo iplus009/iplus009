@@ -1,0 +1,45 @@
+---
+import { PROFILE, UI_COPY } from "../data/portfolio";
+---
+
+<footer class="border-t border-[var(--line)] py-10">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="glass-surface flex flex-col items-start justify-between gap-6 rounded-2xl border border-[var(--line)] p-6 sm:flex-row sm:items-center">
+      <div>
+        <p class="text-base font-medium text-[var(--text)]">
+          {PROFILE.name} ({PROFILE.brand}) · {PROFILE.banglaName}
+        </p>
+        <p
+          class="mt-1 text-sm text-[var(--text-2)]"
+          data-en={`${PROFILE.education.degree.en} · ${PROFILE.education.place.en} (${PROFILE.education.semester.en})`}
+          data-bn={`${PROFILE.education.degree.bn} · ${PROFILE.education.place.bn} (${PROFILE.education.semester.bn})`}
+        >
+          {PROFILE.education.degree.en} · {PROFILE.education.place.en} ({PROFILE.education.semester.en})
+        </p>
+        <p data-bd-clock class="font-mono-label mt-2 text-xs text-[var(--accent)]">Bangladesh · --:--</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-sm">
+        <a href="/projects" data-en={UI_COPY.navProjects.en} data-bn={UI_COPY.navProjects.bn} class="text-[var(--text-2)] transition-colors hover:text-[var(--text)]">
+          {UI_COPY.navProjects.en}
+        </a>
+        <span class="text-[var(--text-3)]">·</span>
+        <a href="/about" data-en={UI_COPY.navAbout.en} data-bn={UI_COPY.navAbout.bn} class="text-[var(--text-2)] transition-colors hover:text-[var(--text)]">
+          {UI_COPY.navAbout.en}
+        </a>
+        <span class="text-[var(--text-3)]">·</span>
+        <a href="/contact" data-en={UI_COPY.navContact.en} data-bn={UI_COPY.navContact.bn} class="text-[var(--text-2)] transition-colors hover:text-[var(--text)]">
+          {UI_COPY.navContact.en}
+        </a>
+        <span class="text-[var(--text-3)]">·</span>
+        <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="text-[var(--text-2)] transition-colors hover:text-[var(--accent)]">
+          GitHub ↗
+        </a>
+        <span class="text-[var(--text-3)]">·</span>
+        <a href={PROFILE.facebook} target="_blank" rel="noopener noreferrer" class="text-[var(--text-2)] transition-colors hover:text-[var(--accent)]">
+          Facebook ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

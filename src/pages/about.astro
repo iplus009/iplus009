@@ -1,0 +1,220 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { AI_STACK, NOW_LIST, PROFILE, UI_COPY } from "../data/portfolio";
+---
+
+<BaseLayout
+  title={`About & Education · ${PROFILE.name} (${PROFILE.brand})`}
+  description="About Ismail Hossain — Diploma in Electronics Engineering (Rajshahi, 8th Semester) and AI-orchestrated software product builder."
+>
+  <div class="relative z-10 min-h-dvh">
+    <Navbar activePath="/about" />
+
+    <main id="main-content" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <!-- Intro & Portraits -->
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7" data-reveal>
+          <p
+            data-en={UI_COPY.aboutKicker.en}
+            data-bn={UI_COPY.aboutKicker.bn}
+            class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
+          >
+            {UI_COPY.aboutKicker.en}
+          </p>
+          <h1
+            data-en={UI_COPY.aboutHeading.en}
+            data-bn={UI_COPY.aboutHeading.bn}
+            class="font-editorial mt-3 text-4xl font-normal leading-[1.1] tracking-tight text-[var(--text)] sm:text-5xl"
+          >
+            {UI_COPY.aboutHeading.en}
+          </h1>
+          <p
+            data-en={PROFILE.heroSubline.en}
+            data-bn={PROFILE.heroSubline.bn}
+            class="mt-5 text-base leading-relaxed text-[var(--text-2)] sm:text-lg"
+          >
+            {PROFILE.heroSubline.en}
+          </p>
+          <p
+            data-en={PROFILE.honestNote.en}
+            data-bn={PROFILE.honestNote.bn}
+            class="mt-4 text-base leading-relaxed text-[var(--text-2)]"
+          >
+            {PROFILE.honestNote.en}
+          </p>
+        </div>
+
+        <!-- Dual Portrait Display (Direct primary first, Studio beside it) -->
+        <div class="grid grid-cols-2 gap-4 lg:col-span-5" data-reveal>
+          <div data-tilt class="glass-surface overflow-hidden rounded-3xl border border-[var(--line-strong)] bg-[#f2eee6] p-1.5 shadow-[var(--shadow)]">
+            <img
+              src={PROFILE.photos.direct}
+              alt={`${PROFILE.name} Direct Portrait`}
+              class="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+            />
+          </div>
+          <div data-tilt class="glass-surface overflow-hidden rounded-3xl border border-[var(--line)] shadow-[var(--shadow)]">
+            <img
+              src={PROFILE.photos.studio}
+              alt={`${PROFILE.name} Studio Portrait`}
+              class="aspect-[4/5] w-full object-cover object-top"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION SECTION (Electronics Engineering, Rajshahi, 8th Semester) -->
+      <section class="mt-16" data-reveal>
+        <div class="glass-surface rounded-3xl border border-[var(--line)] p-8 sm:p-10">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-start">
+            <div class="max-w-2xl">
+              <p
+                data-en={UI_COPY.eduKicker.en}
+                data-bn={UI_COPY.eduKicker.bn}
+                class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
+              >
+                {UI_COPY.eduKicker.en}
+              </p>
+              <h2
+                data-en={PROFILE.education.degree.en}
+                data-bn={PROFILE.education.degree.bn}
+                class="font-editorial mt-2 text-3xl font-normal text-[var(--text)] sm:text-4xl"
+              >
+                {PROFILE.education.degree.en}
+              </h2>
+              <p
+                data-en={PROFILE.education.summary.en}
+                data-bn={PROFILE.education.summary.bn}
+                class="mt-4 text-base leading-relaxed text-[var(--text-2)]"
+              >
+                {PROFILE.education.summary.en}
+              </p>
+            </div>
+
+            <div class="flex shrink-0 flex-col gap-2 rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)] p-5 text-sm">
+              <span
+                data-en={PROFILE.education.semester.en}
+                data-bn={PROFILE.education.semester.bn}
+                class="font-mono-label font-medium text-[var(--accent)]"
+              >
+                {PROFILE.education.semester.en}
+              </span>
+              <span
+                data-en={PROFILE.education.place.en}
+                data-bn={PROFILE.education.place.bn}
+                class="text-[var(--text)]"
+              >
+                {PROFILE.education.place.en}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-STEP HONEST AI WORKFLOW -->
+      <section class="mt-16">
+        <div class="max-w-2xl" data-reveal>
+          <p
+            data-en={UI_COPY.workflowKicker.en}
+            data-bn={UI_COPY.workflowKicker.bn}
+            class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
+          >
+            {UI_COPY.workflowKicker.en}
+          </p>
+          <h2
+            data-en={UI_COPY.workflowHeading.en}
+            data-bn={UI_COPY.workflowHeading.bn}
+            class="font-editorial mt-2 text-3xl font-normal text-[var(--text)] sm:text-4xl"
+          >
+            {UI_COPY.workflowHeading.en}
+          </h2>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {AI_STACK.myRole.map((item) => (
+            <div data-reveal data-tilt class="glass-surface rounded-3xl border border-[var(--line)] p-7">
+              <span class="font-mono-label text-sm text-[var(--accent)]">{item.step}</span>
+              <h3 data-en={item.title.en} data-bn={item.title.bn} class="mt-3 text-xl font-medium text-[var(--text)]">
+                {item.title.en}
+              </h3>
+              <p data-en={item.desc.en} data-bn={item.desc.bn} class="mt-2.5 text-base leading-relaxed text-[var(--text-2)]">
+                {item.desc.en}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div data-reveal class="glass-surface rounded-3xl border border-[var(--line)] p-7">
+            <p
+              data-en={UI_COPY.editorsTitle.en}
+              data-bn={UI_COPY.editorsTitle.bn}
+              class="font-mono-label text-xs uppercase tracking-[0.16em] text-[var(--text-3)]"
+            >
+              {UI_COPY.editorsTitle.en}
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              {AI_STACK.editorsAndAgents.map((tool) => (
+                <span class="btn-tactile rounded-full border border-[var(--line)] bg-[var(--bg-soft)] px-4 py-1.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)]">
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div data-reveal class="glass-surface rounded-3xl border border-[var(--line)] p-7">
+            <p
+              data-en={UI_COPY.modelsTitle.en}
+              data-bn={UI_COPY.modelsTitle.bn}
+              class="font-mono-label text-xs uppercase tracking-[0.16em] text-[var(--text-3)]"
+            >
+              {UI_COPY.modelsTitle.en}
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              {AI_STACK.aiModels.map((model) => (
+                <span class="btn-tactile rounded-full border border-[var(--line)] bg-[var(--bg-soft)] px-4 py-1.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)]">
+                  {model}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT NOW / CURRENT FOCUS -->
+      <section class="mt-16" data-reveal>
+        <div class="glass-surface rounded-3xl border border-[var(--line)] p-8 sm:p-10">
+          <p
+            data-en={UI_COPY.nowKicker.en}
+            data-bn={UI_COPY.nowKicker.bn}
+            class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
+          >
+            {UI_COPY.nowKicker.en}
+          </p>
+          <h2
+            data-en={UI_COPY.nowHeading.en}
+            data-bn={UI_COPY.nowHeading.bn}
+            class="font-editorial mt-2 text-3xl font-normal text-[var(--text)]"
+          >
+            {UI_COPY.nowHeading.en}
+          </h2>
+
+          <div class="mt-6 divide-y divide-[var(--line)]">
+            {NOW_LIST.map((item, idx) => (
+              <div class="flex items-start gap-4 py-4 first:pt-2 last:pb-0">
+                <span class="font-mono-label mt-0.5 text-sm text-[var(--accent)]">0{idx + 1}</span>
+                <p data-en={item.en} data-bn={item.bn} class="text-base leading-relaxed text-[var(--text-2)]">
+                  {item.en}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>

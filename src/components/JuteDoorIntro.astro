@@ -1,0 +1,884 @@
+---
+---
+
+<section
+  id="jute-intro"
+  class="jute-intro"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Pull the jute rope to open Ismail's portfolio"
+>
+  <!-- Full-Screen Matte-Black Architectural Double Door split along wavy rope seam -->
+  <div id="doorStage" class="door-stage" role="button" tabindex="-1" aria-label="Open the door to enter portfolio" aria-hidden="true">
+    <div class="door-frame">
+      <div class="door-panel door-panel--left">
+        <div class="door-arch door-arch--left">
+          <div class="door-coffer door-coffer--top"></div>
+          <div class="door-coffer door-coffer--bottom"></div>
+        </div>
+        <div class="door-handle door-handle--left"></div>
+      </div>
+      <div class="door-panel door-panel--right">
+        <div class="door-arch door-arch--right">
+          <div class="door-coffer door-coffer--top"></div>
+          <div class="door-coffer door-coffer--bottom"></div>
+        </div>
+        <div class="door-handle door-handle--right"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Continuous Organic Wavy Luminous Seam (warm ember-terracotta matching #world-canvas!) -->
+  <svg id="seamSvg" class="seam-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="seamGradCore" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#ffb88c" stop-opacity="0.16" />
+        <stop offset="14%" stop-color="#ffd0ad" stop-opacity="0.95" />
+        <stop offset="82%" stop-color="#ffaa74" stop-opacity="0.95" />
+        <stop offset="93%" stop-color="#e07a4f" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#b84b22" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="seamGradGlow" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#b84b22" stop-opacity="0.08" />
+        <stop offset="16%" stop-color="#e07a4f" stop-opacity="0.72" />
+        <stop offset="82%" stop-color="#d45c2c" stop-opacity="0.72" />
+        <stop offset="94%" stop-color="#b84b22" stop-opacity="0.12" />
+        <stop offset="100%" stop-color="#b84b22" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path class="seam-glow" d="M50 0 C50.55 18, 50.72 34, 50.10 52 C49.42 70, 49.40 84, 50 100" />
+    <path class="seam-core" d="M50 0 C50.55 18, 50.72 34, 50.10 52 C49.42 70, 49.40 84, 50 100" />
+  </svg>
+
+  <!-- Warm terracotta-ember atmospheric bloom bleeding through the opening doorway -->
+  <div id="emberSpill" class="ember-spill" aria-hidden="true"></div>
+
+  <!-- Hint once door is ready -->
+  <button id="doorHint" class="door-hint" type="button" tabindex="-1" aria-hidden="true">
+    <span class="door-hint-dot" aria-hidden="true"></span>
+    <span data-en="TAP THE DOOR" data-bn="দরজায় ট্যাপ করুন">TAP THE DOOR</span>
+  </button>
+
+  <!-- Bangladeshi Twisted Jute Rope (পাটের সুতোলি দড়ি) hanging from top edge to centre -->
+  <div id="ropeAnchor" class="rope-anchor">
+    <div id="ropeSway" class="rope-sway">
+      <div id="ropeMotion" class="rope-motion">
+        <div id="ropeHit" class="rope-hit" role="button" tabindex="0" aria-label="Pull the jute rope to begin">
+          <svg class="rope-svg" viewBox="0 0 34 620" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="juteStrandA" x1="11" y1="0" x2="23" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4e361b" />
+                <stop offset="28%" stop-color="#b88e56" />
+                <stop offset="56%" stop-color="#dfc28f" />
+                <stop offset="82%" stop-color="#966e3d" />
+                <stop offset="100%" stop-color="#3c2812" />
+              </linearGradient>
+              <linearGradient id="juteStrandB" x1="11" y1="8" x2="23" y2="18" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3f2b14" />
+                <stop offset="30%" stop-color="#a27945" />
+                <stop offset="58%" stop-color="#cfb07a" />
+                <stop offset="85%" stop-color="#805c30" />
+                <stop offset="100%" stop-color="#2f1f0e" />
+              </linearGradient>
+              <linearGradient id="juteKnotGrad" x1="10" y1="560" x2="24" y2="582" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#dec18d" />
+                <stop offset="45%" stop-color="#a87e49" />
+                <stop offset="100%" stop-color="#4a3319" />
+              </linearGradient>
+              <pattern id="juteTwist" width="34" height="18" patternUnits="userSpaceOnUse">
+                <rect x="13" y="0" width="8" height="18" fill="#2a1c0d" />
+                <path d="M11.6 1.5 C13.5 -0.8, 21.8 3.2, 22.4 7.8 C22.8 10.6, 20.6 11.4, 18.6 10.4 C15.4 8.8, 11.2 5.4, 11.6 1.5 Z" fill="url(#juteStrandA)" />
+                <path d="M11.6 10.5 C13.5 8.2, 21.8 12.2, 22.4 16.8 C22.8 19.6, 20.6 20.4, 18.6 19.4 C15.4 17.8, 11.2 14.4, 11.6 10.5 Z" fill="url(#juteStrandB)" />
+                <path d="M13.2 2.4 L20.6 7.4" stroke="rgba(255,240,210,0.34)" stroke-width="0.65" />
+                <path d="M12.6 4.4 L19.2 8.8" stroke="rgba(48,30,12,0.42)" stroke-width="0.6" />
+                <path d="M13.2 11.4 L20.6 16.4" stroke="rgba(255,240,210,0.28)" stroke-width="0.65" />
+                <path d="M12.6 13.4 L19.2 17.6" stroke="rgba(48,30,12,0.45)" stroke-width="0.6" />
+                <path d="M12 4 L8.4 6.2" stroke="rgba(196,158,104,0.46)" stroke-width="0.65" stroke-linecap="round" />
+                <path d="M22 8.5 L25.6 10.8" stroke="rgba(182,144,92,0.42)" stroke-width="0.6" stroke-linecap="round" />
+                <path d="M12.2 13.2 L9.5 15.6" stroke="rgba(168,132,82,0.38)" stroke-width="0.55" stroke-linecap="round" />
+                <path d="M21.8 2.2 L24.5 0.6" stroke="rgba(212,178,124,0.34)" stroke-width="0.55" stroke-linecap="round" />
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="34" height="568" fill="url(#juteTwist)" />
+            <g>
+              <ellipse cx="17" cy="571" rx="8.5" ry="6.2" fill="#3a2713" />
+              <path d="M9.6 568.5 C11.5 563.5, 22.8 564.2, 24.4 569.6 C25.4 573.2, 21.4 576.2, 16.8 575.4 C11.8 574.6, 8.6 571.4, 9.6 568.5 Z" fill="url(#juteKnotGrad)" />
+              <path d="M10.4 574.2 C13.2 571.6, 22.2 572.6, 23.6 577.2 C24.4 580.4, 20.6 582.6, 16.4 581.8 C12.4 581, 9.4 577.2, 10.4 574.2 Z" fill="url(#juteStrandB)" />
+              <path d="M11.6 568.4 C15.2 567.2, 19.6 567.8, 22.8 570.4" stroke="rgba(255,240,210,0.42)" stroke-width="0.8" stroke-linecap="round" />
+              <path d="M12.2 575.4 C15.8 574.8, 19.8 575.6, 22.2 577.8" stroke="rgba(255,236,204,0.32)" stroke-width="0.75" stroke-linecap="round" />
+            </g>
+            <g stroke-linecap="round">
+              <path d="M14.5 581 C13.4 590, 11.4 598, 9.8 607" stroke="#9e7643" stroke-width="1.25" />
+              <path d="M15.6 581 C15.0 592, 13.8 602, 12.6 613" stroke="#caa770" stroke-width="1.15" />
+              <path d="M16.8 581 C16.6 593, 16.2 605, 15.8 618" stroke="#dfc18c" stroke-width="1.3" />
+              <path d="M17.8 581 C18.2 592, 18.8 604, 19.4 615" stroke="#b58c55" stroke-width="1.2" />
+              <path d="M19.0 581 C20.2 591, 21.8 600, 23.4 609" stroke="#8f6838" stroke-width="1.15" />
+              <path d="M16.2 582 C15.2 590, 14.4 596, 14.0 604" stroke="#6f4f28" stroke-width="0.9" />
+              <path d="M18.4 582 C19.6 591, 20.6 599, 21.2 606" stroke="#d4b57e" stroke-width="0.85" />
+              <path d="M13.6 580 C12.0 586, 10.6 592, 8.8 598" stroke="rgba(196,158,104,0.65)" stroke-width="0.75" />
+              <path d="M20.2 580 C21.8 586, 23.4 592, 24.8 599" stroke="rgba(182,144,92,0.6)" stroke-width="0.75" />
+            </g>
+          </svg>
+          <span class="knot-ping" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .jute-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    background: #080809;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    transition: background-color 260ms ease;
+  }
+
+  .jute-intro.is-door-open {
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .jute-intro.is-fading-out {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 650ms ease;
+  }
+
+  .rope-anchor {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    pointer-events: none;
+  }
+
+  .rope-anchor.is-gone {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .rope-sway {
+    transform-origin: 50% 0%;
+    animation: ropePendulum 6.4s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .rope-sway.is-still {
+    animation-play-state: paused;
+  }
+
+  @keyframes ropePendulum {
+    0%   { transform: rotate(-0.85deg); }
+    100% { transform: rotate(0.85deg); }
+  }
+
+  .rope-motion {
+    will-change: transform, opacity;
+  }
+
+  .rope-motion.is-tugging {
+    animation: ropeTug 950ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes ropeTug {
+    0%   { transform: translateY(0); }
+    45%  { transform: translateY(74px); }
+    70%  { transform: translateY(28px); }
+    85%  { transform: translateY(46px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Tight tap target strictly on the jute rope itself */
+  .rope-hit {
+    position: relative;
+    margin-top: -92px;
+    width: 38px;
+    height: calc(56vh + 92px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    pointer-events: auto;
+    outline: none;
+    background: transparent;
+    border: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .rope-hit.is-disabled {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .rope-hit:focus-visible .rope-svg {
+    filter: drop-shadow(0 0 10px rgba(214, 178, 124, 0.45)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.85));
+  }
+
+  .rope-svg {
+    width: 34px;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.85));
+  }
+
+  .knot-ping {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translate(-50%, 0);
+    border-radius: 50%;
+    border: 1px solid rgba(212, 176, 122, 0.48);
+    opacity: 0;
+    pointer-events: none;
+    animation: knotPulse 2.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    transition: opacity 220ms ease;
+  }
+
+  .rope-motion.is-cutting .knot-ping,
+  .rope-motion.is-tugging .knot-ping {
+    opacity: 0;
+    animation: none;
+  }
+
+  @keyframes knotPulse {
+    0%   { transform: translate(-50%, 0) scale(1); opacity: 0.56; }
+    75%  { transform: translate(-50%, 0) scale(3.4); opacity: 0; }
+    100% { transform: translate(-50%, 0) scale(3.4); opacity: 0; }
+  }
+
+  .door-stage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 25;
+    perspective: 1450px;
+    perspective-origin: 50% 50%;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(1);
+    filter: blur(5px);
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      opacity 1650ms cubic-bezier(0.22, 0.8, 0.2, 1),
+      filter 1650ms cubic-bezier(0.22, 0.8, 0.2, 1),
+      transform 2200ms cubic-bezier(0.22, 0.68, 0.16, 1);
+    will-change: opacity, filter, transform;
+  }
+
+  .door-stage.is-growing,
+  .door-stage.is-ready,
+  .door-stage.is-unlatching,
+  .door-stage.is-opening {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  .door-stage.is-growing,
+  .door-stage.is-ready {
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .door-stage.is-unlatching {
+    transform: scale(1.022);
+    transition:
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 500ms ease,
+      filter 500ms ease;
+  }
+
+  .door-stage.is-opening {
+    transform: scale(1.18);
+  }
+
+  .door-stage.is-fading-out {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 620ms ease, transform 2200ms cubic-bezier(0.22, 0.68, 0.16, 1);
+  }
+
+  /* Terracotta ember light bloom bleeding from the portfolio world behind the door */
+  .ember-spill {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 120vmax;
+    height: 120vmax;
+    transform: translate(-50%, -50%) scale(0.05);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at center,
+      rgba(224, 122, 79, 0.52) 0%,
+      rgba(184, 75, 34, 0.28) 28%,
+      rgba(120, 42, 18, 0.1) 52%,
+      transparent 72%
+    );
+    opacity: 0;
+    z-index: 22;
+    pointer-events: none;
+    transition: transform 1750ms cubic-bezier(0.22, 0.68, 0.16, 1), opacity 820ms ease;
+    will-change: transform, opacity;
+  }
+
+  .ember-spill.is-spilling {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0.9;
+  }
+
+  .ember-spill.is-settled {
+    opacity: 0;
+    transition: opacity 720ms ease;
+  }
+
+  .door-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .door-panel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    background-color: #080809;
+    background-image:
+      radial-gradient(ellipse 75% 42% at 50% 0%, rgba(255, 246, 234, 0.046) 0%, rgba(255, 242, 226, 0.013) 46%, transparent 78%),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.011) 0px, rgba(255, 255, 255, 0.011) 1px, transparent 1px, transparent 6px, rgba(0, 0, 0, 0.24) 6px, rgba(0, 0, 0, 0.24) 7px, transparent 7px, transparent 13px),
+      linear-gradient(180deg, #0d0d10 0%, #09090b 48%, #050506 100%);
+    transition: transform 2050ms cubic-bezier(0.22, 0.68, 0.16, 1);
+    will-change: transform;
+  }
+
+  /* Single graceful organic S-curve matching the SVG cubic Bezier 1:1 */
+  .door-panel--left {
+    transform-origin: 0% 50%;
+    clip-path: polygon(
+      0% 0%,
+      50.00% 0%, 50.18% 6%, 50.36% 12%, 50.49% 18%, 50.56% 24%,
+      50.57% 30%, 50.50% 36%, 50.36% 42%, 50.17% 48%, 49.95% 55%,
+      49.74% 62%, 49.58% 68%, 49.51% 74%, 49.52% 80%, 49.62% 86%,
+      49.79% 93%, 50.00% 100%,
+      0% 100%
+    );
+  }
+
+  .door-panel--right {
+    transform-origin: 100% 50%;
+    clip-path: polygon(
+      50.00% 0%,
+      100% 0%, 100% 100%,
+      50.00% 100%, 49.79% 93%, 49.62% 86%, 49.52% 80%, 49.51% 74%,
+      49.58% 68%, 49.74% 62%, 49.95% 55%, 50.17% 48%, 50.36% 42%,
+      50.50% 36%, 50.57% 30%, 50.56% 24%, 50.49% 18%, 50.36% 12%,
+      50.18% 6%
+    );
+  }
+
+  .door-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1100ms ease;
+  }
+
+  .door-panel--left::before {
+    background: linear-gradient(90deg, transparent 16%, rgba(224, 122, 79, 0.14) 40%, rgba(255, 180, 132, 0.34) 51%, transparent 52%);
+  }
+
+  .door-panel--right::before {
+    background: linear-gradient(270deg, transparent 16%, rgba(224, 122, 79, 0.14) 40%, rgba(255, 180, 132, 0.34) 51%, transparent 52%);
+  }
+
+  .door-stage.is-unlatching .door-panel::before,
+  .door-stage.is-opening .door-panel::before { opacity: 1; }
+
+  .door-arch {
+    position: absolute;
+    top: clamp(28px, 6vh, 62px);
+    bottom: clamp(28px, 6vh, 62px);
+    border: 1px solid rgba(255, 246, 234, 0.036);
+    box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.9), inset 0 -1px 0 rgba(255, 246, 234, 0.025), 0 0 0 1px rgba(0, 0, 0, 0.65);
+    pointer-events: none;
+  }
+
+  .door-arch--left { left: clamp(22px, 4.5vw, 68px); right: calc(50% + clamp(30px, 4vw, 56px)); }
+  .door-arch--right { left: calc(50% + clamp(30px, 4vw, 56px)); right: clamp(22px, 4.5vw, 68px); }
+
+  .door-coffer {
+    position: absolute;
+    left: clamp(14px, 2.2vw, 30px);
+    right: clamp(14px, 2.2vw, 30px);
+    border: 1px solid rgba(0, 0, 0, 0.85);
+    background: linear-gradient(180deg, rgba(255, 246, 234, 0.016) 0%, rgba(0, 0, 0, 0.24) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 234, 0.042), inset 0 -2px 12px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 246, 234, 0.022);
+    pointer-events: none;
+  }
+
+  .door-coffer--top { top: clamp(16px, 2.8vh, 30px); height: calc(56% - clamp(22px, 3.6vh, 38px)); }
+  .door-coffer--bottom { bottom: clamp(16px, 2.8vh, 30px); height: calc(44% - clamp(22px, 3.6vh, 38px)); }
+
+  .door-coffer::after {
+    content: "";
+    position: absolute;
+    inset: clamp(10px, 1.4vw, 18px);
+    border: 1px solid rgba(255, 246, 234, 0.024);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.42);
+  }
+
+  .door-handle {
+    position: absolute;
+    top: 50%;
+    width: 4px;
+    height: 54px;
+    transform: translateY(-50%);
+    border-radius: 2px;
+    background: linear-gradient(180deg, #d8be96 0%, #8c6e4b 50%, #36291c 100%);
+    opacity: 0.72;
+    box-shadow: inset 1px 0 0.5px rgba(255, 248, 234, 0.45), 0 6px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(216, 190, 150, 0.08);
+    pointer-events: none;
+    transition: opacity 400ms ease, box-shadow 400ms ease;
+  }
+
+  .door-handle--left { right: calc(50% + 22px); }
+  .door-handle--right { left: calc(50% + 22px); }
+
+  .door-stage.is-ready .door-handle {
+    animation: brassGlint 3.4s ease-in-out infinite;
+  }
+
+  @keyframes brassGlint {
+    0%, 100% { opacity: 0.72; box-shadow: inset 1px 0 0.5px rgba(255, 248, 234, 0.45), 0 6px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(224, 122, 79, 0.1); }
+    50%      { opacity: 0.98; box-shadow: inset 1px 0 1px rgba(255, 248, 234, 0.8), 0 6px 16px rgba(0, 0, 0, 0.9), 0 0 18px rgba(224, 122, 79, 0.38); }
+  }
+
+  .door-stage.is-ready:hover .door-handle {
+    opacity: 1;
+    box-shadow: inset 1px 0 0.5px rgba(255, 248, 234, 0.72), 0 6px 16px rgba(0, 0, 0, 0.9), 0 0 20px rgba(224, 122, 79, 0.42);
+  }
+
+  .door-stage.is-unlatching .door-panel--left {
+    transform: rotateY(-7deg);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .door-stage.is-unlatching .door-panel--right {
+    transform: rotateY(7deg);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .door-stage.is-unlatching .door-handle {
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(224, 122, 79, 0.55);
+  }
+
+  .door-stage.is-opening .door-panel--left { transform: rotateY(-114deg); }
+  .door-stage.is-opening .door-panel--right { transform: rotateY(114deg); }
+
+  .seam-svg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 32;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition: opacity 650ms ease;
+    will-change: clip-path, opacity;
+  }
+
+  .seam-svg.is-tracing { opacity: 1; }
+  .seam-svg.is-ready {
+    opacity: 0.52;
+    clip-path: inset(0 0 0% 0);
+    animation: emberBreath 2.8s ease-in-out infinite;
+  }
+  .seam-svg.is-opening { opacity: 0; clip-path: inset(0 0 0% 0); animation: none; transition: opacity 420ms ease 140ms; }
+
+  @keyframes emberBreath {
+    0%, 100% { opacity: 0.38; filter: drop-shadow(0 0 6px rgba(224, 122, 79, 0.35)); }
+    50%      { opacity: 0.76; filter: drop-shadow(0 0 16px rgba(224, 122, 79, 0.75)); }
+  }
+
+  .seam-glow {
+    fill: none;
+    stroke: url(#seamGradGlow);
+    stroke-width: 9px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    filter: blur(5px);
+    transition: stroke-width 320ms ease;
+  }
+
+  .seam-core {
+    fill: none;
+    stroke: url(#seamGradCore);
+    stroke-width: 1.6px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    transition: stroke-width 320ms ease;
+  }
+
+  .seam-svg.is-opening .seam-glow { stroke-width: 28px; }
+  .seam-svg.is-opening .seam-core { stroke-width: 6px; }
+
+  .door-hint {
+    position: fixed;
+    bottom: max(30px, env(safe-area-inset-bottom, 30px));
+    left: 50%;
+    transform: translate(-50%, 8px);
+    z-index: 36;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    background: transparent;
+    border: 0;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #9c9286;
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(html[lang="bn"]) .door-hint {
+    letter-spacing: 0 !important;
+    text-transform: none;
+    font-size: 14px;
+  }
+
+  .door-hint.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+  }
+
+  .door-hint-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #9c9286;
+    flex-shrink: 0;
+    animation: hintPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes hintPulse {
+    0%, 100% { opacity: 0.32; transform: scale(0.82); }
+    50%      { opacity: 1; transform: scale(1.18); }
+  }
+
+  @media (max-width: 520px) {
+    .rope-hit { width: 44px; }
+    .door-arch { top: 20px; bottom: 20px; }
+    .door-arch--left { left: 12px; right: calc(50% + 22px); }
+    .door-arch--right { left: calc(50% + 22px); right: 12px; }
+    .door-coffer { left: 10px; right: 10px; }
+    .door-handle--left { right: calc(50% + 14px); }
+    .door-handle--right { left: calc(50% + 14px); }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    function bindJuteIntro() {
+      const intro = document.getElementById("jute-intro");
+      const ropeAnchor = document.getElementById("ropeAnchor");
+      const ropeSway = document.getElementById("ropeSway");
+      const ropeMotion = document.getElementById("ropeMotion");
+      const ropeHit = document.getElementById("ropeHit");
+      const doorStage = document.getElementById("doorStage");
+      const seamSvg = document.getElementById("seamSvg");
+      const emberSpill = document.getElementById("emberSpill");
+      const doorHint = document.getElementById("doorHint");
+      if (!intro || !ropeHit || !doorStage || !seamSvg || !doorHint) return;
+      if (intro.dataset.bound === "1") return;
+      intro.dataset.bound = "1";
+
+    // Multi-page smart intro: skip automatically when returning from subpages unless ?intro=1
+    const forceIntro = new URLSearchParams(window.location.search).get("intro") === "1";
+    let alreadySeen = false;
+    try {
+      alreadySeen = !forceIntro && sessionStorage.getItem("ismail-intro-seen") === "1";
+    } catch (_) {}
+
+    if (alreadySeen) {
+      intro.hidden = true;
+      document.body.classList.remove("intro-locked");
+      document.body.classList.add("is-entered");
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let phase = "idle"; // idle -> tugging -> cutting -> ready -> opening -> done
+    let tugged = false;
+    let tugStartedAt = 0;
+    let fallRaf = 0;
+    const timers = new Set();
+
+    // Exact S-curve X offset matching the SVG cubic Bezier path & door clip-path
+    function seamOffsetPx(yPct) {
+      const vw = window.innerWidth;
+      const p = Math.max(0, Math.min(1, yPct / 100));
+      const dxPct = Math.sin(p * Math.PI * 2) * 0.56 * Math.sin(p * Math.PI);
+      return (dxPct / 100) * vw;
+    }
+
+    function schedule(fn, delay) {
+      const ms = reducedMotion.matches ? 20 : delay;
+      const id = window.setTimeout(() => {
+        timers.delete(id);
+        fn();
+      }, ms);
+      timers.add(id);
+      return id;
+    }
+
+    function clearTimers() {
+      if (fallRaf) {
+        cancelAnimationFrame(fallRaf);
+        fallRaf = 0;
+      }
+      for (const id of timers) window.clearTimeout(id);
+      timers.clear();
+    }
+
+    function handleRope(e) {
+      if (e) e.preventDefault();
+
+      // Tap 1 — Elastic tug; allow quick 2nd tap after 140ms so double-tap works effortlessly
+      if (phase === "idle" && !tugged) {
+        phase = "tugging";
+        tugStartedAt = performance.now();
+        ropeMotion.classList.remove("is-tugging");
+        void ropeMotion.offsetWidth;
+        ropeMotion.classList.add("is-tugging");
+        window.dispatchEvent(new CustomEvent("portfolio:rope-tug"));
+
+        schedule(() => {
+          if (phase !== "tugging") return;
+          ropeMotion.classList.remove("is-tugging");
+          tugged = true;
+          phase = "idle";
+        }, 950);
+        return;
+      }
+
+      // Allow Tap 2 either after tug settles OR on a quick 2nd tap (>= 80ms after Tap 1)
+      const canCutFromTug = phase === "tugging" && (performance.now() - tugStartedAt >= 80 || reducedMotion.matches);
+      if (!(phase === "idle" && tugged) && !canCutFromTug) return;
+
+      clearTimers();
+      tugged = true;
+      phase = "cutting";
+      ropeMotion.classList.remove("is-tugging");
+      ropeMotion.classList.add("is-cutting");
+      ropeHit.classList.add("is-disabled");
+      ropeHit.setAttribute("tabindex", "-1");
+      ropeSway.classList.add("is-still");
+      seamSvg.classList.add("is-tracing");
+
+      // Synchronized rAF: the rope's trailing top end literally unzips the glowing seam 1:1
+      if (reducedMotion.matches) {
+        seamSvg.style.clipPath = "inset(0 0 0% 0)";
+        ropeAnchor.classList.add("is-gone");
+      } else {
+        const start = performance.now();
+        const dur = 920;
+        const startY = 92;
+        const stepFall = (now) => {
+          const t = Math.min(1, (now - start) / dur);
+          const ease = t * t * (1.7 - 0.7 * t);
+          const vh = window.innerHeight;
+          const tailY = ease * (vh * 1.08);
+          const tailPct = Math.max(0, Math.min(100, (tailY / vh) * 100));
+          const curveDx = seamOffsetPx(tailPct);
+          const tiltDeg = Math.sin(t * Math.PI * 2) * 1.1;
+
+          ropeMotion.style.transform = `translate3d(${curveDx.toFixed(2)}px, ${(startY + tailY).toFixed(2)}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`;
+          ropeMotion.style.opacity = t > 0.88 ? String(Math.max(0, 1 - (t - 0.88) / 0.12)) : "1";
+          seamSvg.style.clipPath = `inset(0 0 ${(100 - tailPct).toFixed(2)}% 0)`;
+
+          if (t < 1 && (phase === "cutting" || phase === "ready")) {
+            fallRaf = requestAnimationFrame(stepFall);
+          } else {
+            fallRaf = 0;
+            seamSvg.style.clipPath = "inset(0 0 0% 0)";
+            ropeAnchor.classList.add("is-gone");
+          }
+        };
+        fallRaf = requestAnimationFrame(stepFall);
+      }
+
+      // Show door early and make it tappable right away (no frustrating wait!)
+      schedule(() => {
+        if (phase !== "cutting") return;
+        doorStage.setAttribute("aria-hidden", "false");
+        doorStage.classList.add("is-growing");
+        doorStage.setAttribute("tabindex", "0");
+      }, 220);
+
+      // Door becomes immediately ready right as the rope clears
+      schedule(() => {
+        if (phase !== "cutting") return;
+        phase = "ready";
+        doorStage.classList.remove("is-growing");
+        doorStage.classList.add("is-ready");
+        seamSvg.classList.remove("is-tracing");
+        seamSvg.classList.add("is-ready");
+        doorHint.classList.add("is-visible");
+        doorHint.setAttribute("tabindex", "0");
+        doorHint.setAttribute("aria-hidden", "false");
+      }, 960);
+    }
+
+    function handleDoor(e) {
+      if (e) e.preventDefault();
+      // Accept taps as soon as the door is visible (cutting/growing or ready) — zero dead wait!
+      if (phase !== "ready" && !(phase === "cutting" && doorStage.classList.contains("is-growing"))) return;
+
+      clearTimers();
+      ropeAnchor.classList.add("is-gone");
+      seamSvg.style.clipPath = "inset(0 0 0% 0)";
+
+      phase = "opening";
+      doorStage.setAttribute("tabindex", "-1");
+      doorHint.classList.remove("is-visible");
+      doorHint.setAttribute("tabindex", "-1");
+      doorHint.setAttribute("aria-hidden", "true");
+
+      // Beat 1: Unlatch + terracotta firelight crack + reveal live portfolio behind
+      intro.classList.add("is-door-open");
+      doorStage.classList.remove("is-growing", "is-ready");
+      doorStage.classList.add("is-unlatching");
+      if (emberSpill) emberSpill.classList.add("is-spilling");
+
+      document.body.classList.remove("intro-locked");
+      document.body.classList.add("is-entered");
+      try { sessionStorage.setItem("ismail-intro-seen", "1"); } catch (_) {}
+      window.dispatchEvent(new CustomEvent("portfolio:entered"));
+
+      // Beat 2: Deep 3D swing + forward doorway glide into the living WebGL2 world
+      schedule(() => {
+        seamSvg.classList.remove("is-tracing", "is-ready");
+        seamSvg.classList.add("is-opening");
+        doorStage.classList.remove("is-unlatching");
+        doorStage.classList.add("is-opening");
+      }, 220);
+
+      schedule(() => {
+        if (emberSpill) emberSpill.classList.add("is-settled");
+        doorStage.classList.add("is-fading-out");
+        intro.classList.add("is-fading-out");
+      }, 1650);
+
+      schedule(() => {
+        if (phase !== "opening") return;
+        phase = "done";
+        intro.hidden = true;
+      }, 2300);
+    }
+
+    function replayIntro() {
+      clearTimers();
+      phase = "idle";
+      tugged = false;
+
+      const snapEls = [intro, doorStage, seamSvg, emberSpill, ...doorStage.querySelectorAll(".door-panel")].filter(Boolean);
+      snapEls.forEach((el) => { el.style.transition = "none"; });
+
+      document.body.classList.add("intro-locked");
+      document.body.classList.remove("is-entered");
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      intro.hidden = false;
+      intro.classList.remove("is-door-open", "is-fading-out");
+      doorStage.classList.remove("is-growing", "is-ready", "is-unlatching", "is-opening", "is-fading-out");
+      doorStage.setAttribute("tabindex", "-1");
+      doorStage.setAttribute("aria-hidden", "true");
+      seamSvg.classList.remove("is-tracing", "is-ready", "is-opening");
+      seamSvg.style.clipPath = "";
+      if (emberSpill) emberSpill.classList.remove("is-spilling", "is-settled");
+      doorHint.classList.remove("is-visible");
+      doorHint.setAttribute("tabindex", "-1");
+      doorHint.setAttribute("aria-hidden", "true");
+      ropeAnchor.classList.remove("is-gone");
+      ropeMotion.classList.remove("is-tugging", "is-cutting");
+      ropeMotion.style.transform = "";
+      ropeMotion.style.opacity = "";
+      ropeSway.classList.remove("is-still");
+      ropeHit.classList.remove("is-disabled");
+      ropeHit.setAttribute("tabindex", "0");
+
+      void intro.offsetWidth;
+      snapEls.forEach((el) => { el.style.transition = ""; });
+    }
+
+    function onKey(fn) {
+      return (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fn(e);
+        }
+      };
+    }
+
+    // 100% reliable door tap: listen on full-screen #jute-intro (pointerup + click deduped)
+    let lastDoorTs = 0;
+    function handleDoorSafe(e) {
+      const now = performance.now();
+      if (now - lastDoorTs < 120) return;
+      if (phase !== "ready" && !(phase === "cutting" && doorStage.classList.contains("is-growing"))) return;
+      lastDoorTs = now;
+      handleDoor(e);
+    }
+
+    ropeHit.addEventListener("click", handleRope);
+    ropeHit.addEventListener("keydown", onKey(handleRope));
+    intro.addEventListener("pointerup", (e) => {
+      if (e.button && e.button !== 0) return;
+      handleDoorSafe(e);
+    });
+    intro.addEventListener("click", handleDoorSafe);
+    doorStage.addEventListener("keydown", onKey(handleDoorSafe));
+    doorHint.addEventListener("click", handleDoorSafe);
+
+    window.__replayPortfolioIntro = replayIntro;
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        if (window.__replayPortfolioIntro === replayIntro) {
+          delete window.__replayPortfolioIntro;
+        }
+      },
+      { once: true }
+    );
+    }
+
+    bindJuteIntro();
+    document.addEventListener("astro:page-load", bindJuteIntro);
+  })();
+</script>

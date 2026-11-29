@@ -1,0 +1,372 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import JuteDoorIntro from "../components/JuteDoorIntro.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import ProjectVisual from "../components/ProjectVisual.astro";
+import { AI_STACK, PROFILE, PROJECTS, STATS, UI_COPY } from "../data/portfolio";
+
+const featuredProjects = PROJECTS.filter((p) => p.featured);
+const marqueeItems = [...AI_STACK.editorsAndAgents, ...AI_STACK.aiModels];
+---
+
+<BaseLayout lockIntro={true}>
+  <JuteDoorIntro />
+
+  <div id="site-shell" class="relative z-10 min-h-dvh">
+    <Navbar activePath="/" />
+
+    <main id="main-content">
+      <!-- HERO: Mobile-first headline above the fold, Direct portrait default -->
+      <section id="top" class="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-20">
+        <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-12">
+          <!-- Copy Column (order-1 on mobile so headline & CTA sit immediately above the fold!) -->
+          <div class="order-1 md:col-span-7" data-reveal>
+            <p class="glass-surface font-mono-label mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--line)] px-3.5 py-1.5 text-xs text-[var(--text-2)]">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"></span>
+              <span class="truncate" data-en={PROFILE.roleLabel.en} data-bn={PROFILE.roleLabel.bn}>
+                {PROFILE.roleLabel.en}
+              </span>
+            </p>
+
+            <h1 class="font-editorial text-4xl font-normal leading-[1.08] tracking-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
+              <span data-en={PROFILE.heroLine1.en} data-bn={PROFILE.heroLine1.bn}>{PROFILE.heroLine1.en}</span>
+              <span data-en={PROFILE.heroLine2.en} data-bn={PROFILE.heroLine2.bn} class="mt-1.5 block text-[var(--accent)]">
+                {PROFILE.heroLine2.en}
+              </span>
+            </h1>
+
+            <p
+              data-en={PROFILE.heroSubline.en}
+              data-bn={PROFILE.heroSubline.bn}
+              class="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-2)] sm:text-lg"
+            >
+              {PROFILE.heroSubline.en}
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="/projects"
+                data-magnetic
+                class="btn-tactile btn-primary inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full px-7 text-base font-medium"
+              >
+                <span data-en={UI_COPY.ctaProjects.en} data-bn={UI_COPY.ctaProjects.bn}>{UI_COPY.ctaProjects.en}</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <a
+                href="/about"
+                data-magnetic
+                class="btn-tactile btn-secondary inline-flex min-h-[48px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-base font-medium"
+              >
+                <span data-en={UI_COPY.ctaAbout.en} data-bn={UI_COPY.ctaAbout.bn}>{UI_COPY.ctaAbout.en}</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Portrait Column (Direct photo DEFAULT in a clean warm editorial matte frame!) -->
+          <div class="order-2 md:col-span-5" data-reveal>
+            <div class="relative mx-auto max-w-[340px] sm:max-w-[380px] md:max-w-none">
+              <div id="hero-portrait-wrap" data-tilt class="glass-surface overflow-hidden rounded-3xl border border-[var(--line-strong)] bg-[#f2eee6] p-2 shadow-[var(--shadow)] transition-[background-color,padding,border-color] duration-300">
+                <img
+                  id="hero-portrait-img"
+                  src={PROFILE.photos.direct}
+                  alt={PROFILE.name}
+                  width="720"
+                  height="900"
+                  loading="eager"
+                  class="aspect-[4/5] w-full rounded-2xl object-cover object-top transition-opacity duration-300"
+                />
+              </div>
+
+              <div class="glass-surface mt-3 flex items-center justify-between gap-2 rounded-full border border-[var(--line)] px-4 py-2">
+                <span class="font-mono-label whitespace-nowrap text-xs text-[var(--text-2)]">
+                  {PROFILE.banglaName} · {PROFILE.brand}
+                </span>
+                <div class="inline-flex shrink-0 rounded-full border border-[var(--line)] bg-[var(--bg-soft)] p-0.5 text-xs">
+                  <button
+                    type="button"
+                    data-portrait-src={PROFILE.photos.direct}
+                    data-portrait-kind="direct"
+                    aria-pressed="true"
+                    class="portrait-switch btn-tactile whitespace-nowrap rounded-full bg-[var(--text)] px-3 py-1 font-medium text-[var(--bg)]"
+                  >
+                    <span data-en={UI_COPY.portraitDirect.en} data-bn={UI_COPY.portraitDirect.bn}>{UI_COPY.portraitDirect.en}</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-portrait-src={PROFILE.photos.studio}
+                    data-portrait-kind="studio"
+                    aria-pressed="false"
+                    class="portrait-switch btn-tactile whitespace-nowrap rounded-full px-3 py-1 font-medium text-[var(--text-2)]"
+                  >
+                    <span data-en={UI_COPY.portraitStudio.en} data-bn={UI_COPY.portraitStudio.bn}>{UI_COPY.portraitStudio.en}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Proof / Credibility Stats Strip -->
+        <div class="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4" data-reveal>
+          {STATS.map((stat) => (
+            <div data-tilt class="glass-surface rounded-2xl border border-[var(--line)] p-5">
+              <p class="font-editorial text-3xl font-normal text-[var(--accent)] sm:text-4xl">{stat.value}</p>
+              <p
+                data-en={stat.label.en}
+                data-bn={stat.label.bn}
+                class="mt-1.5 text-xs leading-snug text-[var(--text-2)] sm:text-sm"
+              >
+                {stat.label.en}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- LIVE AI STACK MARQUEE -->
+      <div class="marquee-wrap overflow-hidden border-y border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_52%,transparent)] py-4 backdrop-blur-md" aria-hidden="true">
+        <div class="marquee-track">
+          {[...marqueeItems, ...marqueeItems].map((name) => (
+            <span class="font-mono-label inline-flex items-center gap-3 text-sm tracking-wide text-[var(--text-2)]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+              <span>{name}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- FEATURED 3 PROJECTS (Uncropped Showcase Cards -> Dedicated Case Study Pages) -->
+      <section class="py-20 sm:py-28">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end" data-reveal>
+            <div class="max-w-2xl">
+              <p
+                data-en={UI_COPY.featuredKicker.en}
+                data-bn={UI_COPY.featuredKicker.bn}
+                class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
+              >
+                {UI_COPY.featuredKicker.en}
+              </p>
+              <h2
+                data-en={UI_COPY.featuredHeading.en}
+                data-bn={UI_COPY.featuredHeading.bn}
+                class="font-editorial mt-2 text-3xl font-normal tracking-tight text-[var(--text)] sm:text-4xl"
+              >
+                {UI_COPY.featuredHeading.en}
+              </h2>
+              <p
+                data-en={UI_COPY.featuredSub.en}
+                data-bn={UI_COPY.featuredSub.bn}
+                class="mt-3 text-base leading-relaxed text-[var(--text-2)]"
+              >
+                {UI_COPY.featuredSub.en}
+              </p>
+            </div>
+
+            <a
+              href="/projects"
+              data-magnetic
+              class="btn-tactile btn-secondary inline-flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-medium"
+            >
+              <span data-en={UI_COPY.ctaAllProjects.en} data-bn={UI_COPY.ctaAllProjects.bn}>{UI_COPY.ctaAllProjects.en}</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-3">
+            {featuredProjects.map((project) => (
+              <a
+                href={`/projects/${project.slug}`}
+                data-reveal
+                data-tilt
+                class="card-tactile glass-surface group flex flex-col overflow-hidden rounded-3xl border border-[var(--line)] hover:border-[var(--line-strong)]"
+              >
+                <ProjectVisual project={project} />
+
+                <div class="flex flex-1 flex-col p-6">
+                  <div class="flex items-center justify-between gap-2">
+                    <span
+                      data-en={`${project.category.en} · ${project.year}`}
+                      data-bn={`${project.category.bn} · ${project.year}`}
+                      class="font-mono-label text-xs text-[var(--accent)]"
+                    >
+                      {project.category.en} · {project.year}
+                    </span>
+                    <span class="btn-arrow text-sm text-[var(--text-2)]" aria-hidden="true">↗</span>
+                  </div>
+
+                  <h3 class="font-editorial mt-2.5 text-2xl font-normal tracking-tight text-[var(--text)]">
+                    {project.title}
+                  </h3>
+
+                  <p
+                    data-en={project.tagline.en}
+                    data-bn={project.tagline.bn}
+                    class="mt-2.5 flex-1 text-base leading-relaxed text-[var(--text-2)]"
+                  >
+                    {project.tagline.en}
+                  </p>
+
+                  <div class="mt-5 flex items-center justify-between border-t border-[var(--line)] pt-4 text-sm font-medium text-[var(--text)]">
+                    <span data-en={UI_COPY.ctaReadCaseStudy.en} data-bn={UI_COPY.ctaReadCaseStudy.bn}>
+                      {UI_COPY.ctaReadCaseStudy.en}
+                    </span>
+                    <span class="btn-arrow text-[var(--accent)]" aria-hidden="true">→</span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION & HONEST AI WORKFLOW HIGHLIGHT -->
+      <section class="border-t border-[var(--line)] py-20 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <!-- Electronics Diploma Card -->
+            <div data-reveal data-tilt class="glass-surface flex flex-col justify-between rounded-3xl border border-[var(--line)] p-7 sm:p-9 lg:col-span-5">
+              <div>
+                <p
+                  data-en={UI_COPY.eduKicker.en}
+                  data-bn={UI_COPY.eduKicker.bn}
+                  class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
+                >
+                  {UI_COPY.eduKicker.en}
+                </p>
+                <h2
+                  data-en={PROFILE.education.degree.en}
+                  data-bn={PROFILE.education.degree.bn}
+                  class="font-editorial mt-3 text-2xl font-normal leading-snug text-[var(--text)] sm:text-3xl"
+                >
+                  {PROFILE.education.degree.en}
+                </h2>
+                <p
+                  data-en={`${PROFILE.education.place.en} · ${PROFILE.education.semester.en}`}
+                  data-bn={`${PROFILE.education.place.bn} · ${PROFILE.education.semester.bn}`}
+                  class="font-mono-label mt-2 text-sm text-[var(--accent)]"
+                >
+                  {PROFILE.education.place.en} · {PROFILE.education.semester.en}
+                </p>
+                <p
+                  data-en={PROFILE.education.summary.en}
+                  data-bn={PROFILE.education.summary.bn}
+                  class="mt-4 text-base leading-relaxed text-[var(--text-2)]"
+                >
+                  {PROFILE.education.summary.en}
+                </p>
+              </div>
+              <div class="mt-6">
+                <a
+                  href="/about"
+                  data-magnetic
+                  class="btn-tactile btn-secondary inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-medium"
+                >
+                  <span data-en={UI_COPY.ctaAbout.en} data-bn={UI_COPY.ctaAbout.bn}>{UI_COPY.ctaAbout.en}</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Honest AI Builder Card -->
+            <div data-reveal data-tilt class="glass-surface flex flex-col justify-between rounded-3xl border border-[var(--line)] p-7 sm:p-9 lg:col-span-7">
+              <div>
+                <p
+                  data-en={UI_COPY.workflowKicker.en}
+                  data-bn={UI_COPY.workflowKicker.bn}
+                  class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
+                >
+                  {UI_COPY.workflowKicker.en}
+                </p>
+                <h2
+                  data-en={UI_COPY.workflowHeading.en}
+                  data-bn={UI_COPY.workflowHeading.bn}
+                  class="font-editorial mt-3 text-2xl font-normal text-[var(--text)] sm:text-3xl"
+                >
+                  {UI_COPY.workflowHeading.en}
+                </h2>
+                <p
+                  data-en={PROFILE.honestNote.en}
+                  data-bn={PROFILE.honestNote.bn}
+                  class="mt-4 text-base leading-relaxed text-[var(--text-2)]"
+                >
+                  {PROFILE.honestNote.en}
+                </p>
+              </div>
+
+              <div class="mt-6 grid grid-cols-1 gap-4 border-t border-[var(--line)] pt-6 sm:grid-cols-2">
+                <div>
+                  <p data-en={UI_COPY.editorsTitle.en} data-bn={UI_COPY.editorsTitle.bn} class="font-mono-label text-xs uppercase tracking-[0.12em] text-[var(--text-3)]">
+                    {UI_COPY.editorsTitle.en}
+                  </p>
+                  <div class="mt-2.5 flex flex-wrap gap-2">
+                    {AI_STACK.editorsAndAgents.map((t) => (
+                      <span class="btn-tactile rounded-full border border-[var(--line)] bg-[var(--bg-soft)] px-3 py-1 text-xs font-medium text-[var(--text)]">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p data-en={UI_COPY.modelsTitle.en} data-bn={UI_COPY.modelsTitle.bn} class="font-mono-label text-xs uppercase tracking-[0.12em] text-[var(--text-3)]">
+                    {UI_COPY.modelsTitle.en}
+                  </p>
+                  <div class="mt-2.5 flex flex-wrap gap-2">
+                    {AI_STACK.aiModels.map((m) => (
+                      <span class="btn-tactile rounded-full border border-[var(--line)] bg-[var(--bg-soft)] px-3 py-1 text-xs font-medium text-[var(--text)]">
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT CTA -->
+      <section class="border-t border-[var(--line)] py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div data-reveal class="glass-surface flex flex-col items-start justify-between gap-8 rounded-3xl border border-[var(--line)] p-8 sm:p-12 md:flex-row md:items-center">
+            <div class="max-w-xl">
+              <p class="font-mono-label inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                <span data-en={UI_COPY.contactKicker.en} data-bn={UI_COPY.contactKicker.bn}>{UI_COPY.contactKicker.en}</span>
+              </p>
+              <h2
+                data-en={UI_COPY.contactHeading.en}
+                data-bn={UI_COPY.contactHeading.bn}
+                class="font-editorial mt-3 text-3xl font-normal tracking-tight text-[var(--text)] sm:text-4xl"
+              >
+                {UI_COPY.contactHeading.en}
+              </h2>
+              <p
+                data-en={UI_COPY.contactSub.en}
+                data-bn={UI_COPY.contactSub.bn}
+                class="mt-3 text-base leading-relaxed text-[var(--text-2)]"
+              >
+                {UI_COPY.contactSub.en}
+              </p>
+            </div>
+
+            <div class="flex shrink-0 flex-wrap items-center gap-3">
+              <a
+                href="/contact"
+                data-magnetic
+                class="btn-tactile btn-primary inline-flex min-h-[48px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-7 text-base font-medium"
+              >
+                <span data-en={UI_COPY.ctaContact.en} data-bn={UI_COPY.ctaContact.bn}>{UI_COPY.ctaContact.en}</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>

@@ -1,0 +1,96 @@
+---
+import { PROJECTS, UI_COPY } from "../data/portfolio";
+---
+
+<div
+  id="cmd-palette"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Command palette"
+  hidden
+  class="fixed inset-0 z-[120] flex items-start justify-center bg-black/65 px-4 pt-[14vh] opacity-0 backdrop-blur-sm transition-opacity duration-200"
+>
+  <div
+    id="cmd-panel"
+    class="glass-surface w-full max-w-lg scale-95 overflow-hidden rounded-2xl border border-[var(--line-strong)] shadow-2xl transition-transform duration-200"
+  >
+    <div class="flex items-center gap-3 border-b border-[var(--line)] px-4 py-3.5">
+      <span class="font-mono-label text-sm text-[var(--accent)]" aria-hidden="true">⌘</span>
+      <input
+        id="cmd-input"
+        type="text"
+        autocomplete="off"
+        placeholder={UI_COPY.cmdPlaceholder.en}
+        data-placeholder-en={UI_COPY.cmdPlaceholder.en}
+        data-placeholder-bn={UI_COPY.cmdPlaceholder.bn}
+        class="w-full bg-transparent text-sm text-[var(--text)] placeholder:text-[var(--text-3)] focus:outline-none"
+      />
+      <button
+        id="cmd-close-btn"
+        type="button"
+        class="font-mono-label rounded-md border border-[var(--line)] px-2 py-0.5 text-xs text-[var(--text-3)] hover:text-[var(--text)]"
+      >
+        ESC
+      </button>
+    </div>
+
+    <div id="cmd-list" class="max-h-[340px] overflow-y-auto p-2 text-sm">
+      <p class="font-mono-label px-3 py-1.5 text-xs uppercase tracking-[0.16em] text-[var(--text-3)]" data-en="Pages" data-bn="পেজসমূহ">
+        Pages
+      </p>
+      <button type="button" data-cmd-href="/" data-cmd-search="home index start হোম" class="cmd-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[var(--text)] hover:bg-[var(--bg-soft)]">
+        <span data-en="Home" data-bn="হোম">Home</span>
+        <span class="font-mono-label text-xs text-[var(--text-3)]">/</span>
+      </button>
+      <button type="button" data-cmd-href="/projects" data-cmd-search="projects work apps portfolio প্রজেক্ট" class="cmd-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[var(--text)] hover:bg-[var(--bg-soft)]">
+        <span data-en="All 6 Projects" data-bn="সব ৬টি প্রজেক্ট">All 6 Projects</span>
+        <span class="font-mono-label text-xs text-[var(--text-3)]">/projects</span>
+      </button>
+      <button type="button" data-cmd-href="/about" data-cmd-search="about education electronics rajshahi ai workflow পরিচয় পড়াশোনা" class="cmd-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[var(--text)] hover:bg-[var(--bg-soft)]">
+        <span data-en="About & Education" data-bn="পরিচয় ও পড়াশোনা">About &amp; Education</span>
+        <span class="font-mono-label text-xs text-[var(--text-3)]">/about</span>
+      </button>
+      <button type="button" data-cmd-href="/contact" data-cmd-search="contact email facebook github message যোগাযোগ ইমেইল" class="cmd-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[var(--text)] hover:bg-[var(--bg-soft)]">
+        <span data-en="Contact" data-bn="যোগাযোগ">Contact</span>
+        <span class="font-mono-label text-xs text-[var(--text-3)]">/contact</span>
+      </button>
+
+      <p class="font-mono-label mt-2 px-3 py-1.5 text-xs uppercase tracking-[0.16em] text-[var(--text-3)]" data-en="Shipped Products" data-bn="তৈরি করা প্রোডাক্ট">
+        Shipped Products
+      </p>
+      {PROJECTS.map((p) => (
+        <button
+          type="button"
+          data-cmd-href={`/projects/${p.slug}`}
+          data-cmd-search={`${p.title} ${p.slug} ${p.stack.join(" ")}`.toLowerCase()}
+          class="cmd-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[var(--text)] hover:bg-[var(--bg-soft)]"
+        >
+          <span>{p.title}</span>
+          <span class="font-mono-label text-xs text-[var(--accent)]" data-en={p.category.en} data-bn={p.category.bn}>
+            {p.category.en}
+          </span>
+        </button>
+      ))}
+
+      <p class="font-mono-label mt-2 px-3 py-1.5 text-xs uppercase tracking-[0.16em] text-[var(--text-3)]" data-en="Quick Actions" data-bn="দ্রুত অপশন">
+        Quick Actions
+      </p>
+      <button type="button" data-cmd-action="theme" data-cmd-search="theme dark light mode ডার্ক লাইট মোড" class="cmd-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[var(--text)] hover:bg-[var(--bg-soft)]">
+        <span data-en="Toggle Dark / Light Mode" data-bn="ডার্ক ও লাইট মোড পরিবর্তন">Toggle Dark / Light Mode</span>
+        <span class="font-mono-label text-xs text-[var(--text-3)]">Theme</span>
+      </button>
+      <button type="button" data-cmd-action="lang" data-cmd-search="language english bangla বাংলা ভাষা" class="cmd-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[var(--text)] hover:bg-[var(--bg-soft)]">
+        <span data-en="Switch Language (EN / বাংলা)" data-bn="ভাষা পরিবর্তন (EN / বাংলা)">Switch Language (EN / বাংলা)</span>
+        <span class="font-mono-label text-xs text-[var(--text-3)]">EN/বাং</span>
+      </button>
+      <button type="button" data-cmd-action="email" data-cmd-search="copy email ismail ইমেইল কপি" class="cmd-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[var(--text)] hover:bg-[var(--bg-soft)]">
+        <span data-en="Copy Email Address" data-bn="ইমেইল কপি করুন">Copy Email Address</span>
+        <span class="font-mono-label text-xs text-[var(--text-3)]">Copy</span>
+      </button>
+      <button type="button" data-cmd-action="intro" data-cmd-search="replay intro jute rope door ইন্ট্রো দড়ি" class="cmd-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[var(--text)] hover:bg-[var(--bg-soft)]">
+        <span data-en="Replay Jute Rope Intro" data-bn="পাটের দড়ির ইন্ট্রো আবার দেখুন">Replay Jute Rope Intro</span>
+        <span class="font-mono-label text-xs text-[var(--text-3)]">Intro</span>
+      </button>
+    </div>
+  </div>
+</div>
